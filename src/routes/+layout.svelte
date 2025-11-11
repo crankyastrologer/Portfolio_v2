@@ -1,6 +1,8 @@
 <script lang="ts">
 	import Navigation from '$lib/components/Navigation.svelte';
 	import '../app.css';
+	import { fade } from 'svelte/transition';
+	import { page } from '$app/stores';
 	interface Props {
 		children?: import('svelte').Snippet;
 	}
@@ -16,7 +18,11 @@
 <div class="min-h-screen bg-black text-white">
 	<Navigation />
 	<main class="mx-auto max-w-3xl px-4 py-8">
-		{@render children?.()}
+		{#key $page.url.pathname}
+			<div in:fade={{ delay: 300, duration: 500 }}>
+				{@render children?.()}
+			</div>
+		{/key}
 	</main>
 </div>
 

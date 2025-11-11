@@ -1,41 +1,33 @@
-<script>
+<script lang="ts">
 	import BlogListItem from '$lib/components/BlogListItem.svelte';
+	import { fly } from 'svelte/transition';
 
-	const blogs = [
-		{
-			title: 'Optimizing Deep Learning Models for Production',
-			date: 'Nov 2024',
-			url: 'https://medium.com'
-		},
-		{
-			title: 'A Deep Dive into Distributed Training',
-			date: 'Oct 2024',
-			url: 'https://medium.com'
-		},
-		{
-			title: 'Computer Vision Best Practices 2024',
-			date: 'Sep 2024',
-			url: 'https://medium.com'
-		},
-		{
-			title: 'Building Scalable ML Pipelines',
-			date: 'Aug 2024',
-			url: 'https://medium.com'
-		},
-		{
-			title: 'From Notebook to Production: ML Deployment Guide',
-			date: 'Jul 2024',
-			url: 'https://medium.com'
-		}
-	];
+	const blogs = [];
 </script>
 
-<div class="py-12">
-	<h1 class="text-4xl font-bold mb-12 text-white">Writing & Blogs</h1>
+<svelte:head>
+	<title>Blogs - Ansh Verma</title>
+	<meta name="description" content="A collection of my thoughts and writings on AI, ML, and web development." />
+</svelte:head>
+
+<div class="py-12" in:fly={{ y: 20, duration: 500, delay: 300 }}>
+	<h1
+		class="text-4xl font-bold mb-12 text-white"
+		in:fly={{ y: -20, duration: 500, delay: 500 }}
+	>
+		Writing & Blogs
+	</h1>
 
 	<div class="max-w-2xl">
-		{#each blogs as blog}
-			<BlogListItem title={blog.title} date={blog.date} url={blog.url} />
-		{/each}
+		{#if blogs.length === 0}
+			<p class="text-gray-400">No blogs yet. Stay tuned!</p>
+		{:else}
+			{#each blogs as blog, i}
+				<div in:fly={{ y: 20, duration: 500, delay: 700 + i * 100 }}>
+					<BlogListItem title={blog.title} date={blog.date} url={blog.url} />
+				</div>
+			{/each}
+		{/if}
 	</div>
 </div>
+

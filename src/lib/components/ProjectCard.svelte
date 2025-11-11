@@ -30,12 +30,22 @@
 
 	<div class="flex gap-4">
 		{#if githubUrl}
-			<a href={githubUrl} target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-blue-400 transition-colors">
+			<a
+				href={githubUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="text-gray-400 hover:text-blue-400 transition-colors"
+			>
 				<Github size={20} />
 			</a>
 		{/if}
 		{#if demoUrl}
-			<a href={demoUrl} target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-blue-400 transition-colors">
+			<a
+				href={demoUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="text-gray-400 hover:text-blue-400 transition-colors"
+			>
 				<ExternalLink size={20} />
 			</a>
 		{/if}
